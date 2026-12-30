@@ -1,4 +1,4 @@
-const C='piano-523fbc02',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','keys.jpg','data/first.json','data/clair.json','data/walk.json'];
+const C='piano-287e5aa9',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','keys.jpg','data/first.json','data/clair.json','data/walk.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('piano-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||/prova|altoparlante|collaudo|nastro|demo|audio\/(t|d)[0-9lr]/.test(u.pathname))return;
