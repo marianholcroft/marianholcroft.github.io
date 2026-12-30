@@ -1,0 +1,6 @@
+const C='piano-89e8f640',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','keys.jpg','data/first.json','data/clair.json','data/walk.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('piano-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||/demo|audio\/(t|d)[0-9lr]/.test(u.pathname))return;
+if(e.request.mode=='navigate'){const late=new Promise((r,j)=>setTimeout(j,4000));e.respondWith(Promise.race([fetch(e.request.url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r}),late]).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html')).then(r=>r||fetch(e.request))));return}
+e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(r=>{if(r.status==200&&/data\/|audio\/|print\//.test(u.pathname)){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{})}return r})))});
