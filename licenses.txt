@@ -196,4 +196,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 PIANO SOUNDS
 
-Salamander Grand Piano by Alexander Holm, Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/ , adapted.
+Salamander Grand Piano by Alexander Holm, Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/, adapted.
